@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoTalk Investor Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#020617', // Main BG
+                            800: '#0f172a', // Cards
+                            700: '#1e293b', // Borders
+                        },
+                        orange: {
+                            400: '#fb923c',
+                            500: '#f97316', // Primary Accent
+                            600: '#ea580c',
+                        },
+                        blue: {
+                            500: '#3b82f6', // Secondary Accent
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 20s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 4px; }
+        
+        /* Scroll Snapping */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+            scroll-behavior: smooth;
+        }
+        .snap-section {
+            scroll-snap-align: start;
+            min-height: 100vh;
+        }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Wheel Animation */
+        .wheel-btn { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .wheel-btn.active { 
+            background-color: #f97316; 
+            transform: scale(1.25); 
+            box-shadow: 0 0 30px rgba(249, 115, 22, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-navy-900 text-white font-sans selection:bg-orange-500 selection:text-white overflow-hidden">
+
+    <!-- Main Scroll Container -->
+    <div id="main-container" class="snap-container">
+
+        <!-- Navigation Dots -->
+        <div class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 hidden md:flex flex-col gap-4">
+            <button onclick="scrollToId('hero')" class="w-3 h-3 rounded-full bg-white/20 hover:bg-orange-500 transition-all"></button>
+            <button onclick="scrollToId('problem')" class="w-3 h-3 rounded-full bg-white/20 hover:bg-orange-500 transition-all"></button>
+            <button onclick="scrollToId('solution')" class="w-3 h-3 rounded-full bg-white/20 hover:bg-orange-500 transition-all"></button>
+            <button onclick="scrollToId('usp')" class="w-3 h-3 rounded-full bg-white/20 hover:bg-orange-500 transition-all"></button>
+            <button onclick="scrollToId('market')" class="w-3 h-3 rounded-full bg-white/20 hover:bg-orange-500 transition-all"></button>
+            <button onclick="scrollToId('financials')" class="w-3 h-3 rounded-full bg-white/20 hover:bg-orange-500 transition-all"></button>
+            <button onclick="scrollToId('ask')" class="w-3 h-3 rounded-full bg-white/20 hover:bg-orange-500 transition-all"></button>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="snap-section flex flex-col justify-center items-center px-4 relative overflow-hidden bg-gradient-to-br from-navy-900 via-[#0a0f24] to-navy-800">
+            <div class="reveal max-w-5xl mx-auto text-center z-10">
+                <div class="inline-block mb-6 px-4 py-1.5 rounded-full border border-orange-500/50 bg-orange-500/10 backdrop-blur-sm text-orange-400 font-medium tracking-wide text-sm">
+                    INVESTOR RELATIONS 2025
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-blue-500">
+                    LingoTalk OS
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    The Operating System for Corporate Capability. <br/>
+                    <span class="text-orange-500 font-bold">Assess. Train. Prove.</span>
+                </p>
+                <button onclick="scrollToId('problem')" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-orange-600 font-lg rounded-full hover:bg-orange-500 hover:scale-105 shadow-[0_0_20px_rgba(234,88,12,0.3)]">
+                    Explore the Deck
+                    <i data-lucide="chevron-down" class="ml-2 w-5 h-5 group-hover:translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+            <!-- Background Decorations -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-orange-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        </section>
+
+        <!-- PROBLEM SECTION -->
+        <section id="problem" class="snap-section flex flex-col justify-center items-center px-4 bg-navy-900">
+            <div class="reveal w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-sm font-bold text-orange-500 tracking-widest uppercase mb-4">The Gap</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+                        Corporate training is a <span class="text-white border-b-4 border-orange-500">$6.8B</span> industry failing its users.
+                    </h3>
+                    <p class="text-gray-400 text-lg">
+                        More training does not equate to closing real skill gaps. Companies are spending billions, but they are flying blind.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Punchline 1 -->
+                    <div class="bg-navy-800 p-8 rounded-2xl border-l-4 border-orange-500 shadow-xl hover:translate-x-2 transition-transform duration-300">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-orange-500/20 p-3 rounded-lg mr-4 text-orange-500">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">Unprepared & Unconvinced</h4>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full mr-2"></span>Fragmented providers disrupt progress</li>
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full mr-2"></span>One-size-fits-all neglects needs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Punchline 2 -->
+                    <div class="bg-navy-800 p-8 rounded-2xl border-l-4 border-blue-500 shadow-xl hover:translate-x-2 transition-transform duration-300">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-blue-500/20 p-3 rounded-lg mr-4 text-blue-500">
+                                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">The "ROI Black Hole"</h4>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>No link between L&D and KPIs</li>
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>Lack of oversight on progress</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTION SECTION (THE OS) -->
+        <section id="solution" class="snap-section flex flex-col justify-center items-center px-4 bg-gradient-to-b from-navy-900 to-[#0B1120]">
+            <div class="reveal w-full max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-bold text-orange-500 tracking-widest uppercase mb-4">The Solution</h2>
+                    <h3 class="text-4xl md:text-6xl font-bold">LingoTalk OS</h3>
+                    <p class="mt-4 text-gray-400">The end-to-end lifecycle for workforce capability.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
+                    <!-- Interactive Wheel -->
+                    <div class="relative aspect-square max-w-md mx-auto h-[400px]">
+                        <!-- Orbital Ring -->
+                        <div class="absolute inset-0 rounded-full border border-white/10 animate-spin-slow pointer-events-none"></div>
+                        
+                        <!-- Center Hub -->
+                        <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+                            <div class="w-32 h-32 bg-blue-600 rounded-full flex items-center justify-center shadow-[0_0_50px_rgba(59,130,246,0.4)]">
+                                <i data-lucide="layers" class="w-12 h-12 text-white"></i>
+                            </div>
+                        </div>
+
+                        <!-- Buttons (Positioned Absolutely) -->
+                        <button onclick="setTab('assess')" id="btn-assess" class="wheel-btn active absolute top-8 left-1/2 -ml-8 w-16 h-16 rounded-2xl bg-navy-800 flex items-center justify-center z-30">
+                            <i data-lucide="target" class="w-6 h-6 text-white"></i>
+                        </button>
+                        <button onclick="setTab('match')" id="btn-match" class="wheel-btn absolute right-8 top-1/2 -mt-8 w-16 h-16 rounded-2xl bg-navy-800 flex items-center justify-center z-30">
+                            <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+                        </button>
+                        <button onclick="setTab('execute')" id="btn-execute" class="wheel-btn absolute bottom-8 left-1/2 -ml-8 w-16 h-16 rounded-2xl bg-navy-800 flex items-center justify-center z-30">
+                            <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                        </button>
+                        <button onclick="setTab('track')" id="btn-track" class="wheel-btn absolute left-8 top-1/2 -mt-8 w-16 h-16 rounded-2xl bg-navy-800 flex items-center justify-center z-30">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6 text-white"></i>
+                        </button>
+                    </div>
+
+                    <!-- Content Panel -->
+                    <div class="bg-navy-800/50 backdrop-blur-xl border border-white/10 p-10 rounded-3xl min-h-[300px] flex flex-col justify-center transition-all duration-300">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <!-- Added id="icon-container" here -->
+                            <div id="icon-container" class="p-3 bg-orange-500/20 rounded-xl text-orange-500">
+                                <i data-lucide="target" class="w-8 h-8"></i>
+                            </div>
+                            <h3 id="panel-title" class="text-3xl font-bold capitalize text-white">Assess</h3>
+                        </div>
+                        <p id="panel-text" class="text-xl text-gray-300 leading-relaxed">
+                            AI-driven baseline skill evaluation. We don't just guess; we measure precise proficiency gaps against industry standards.
+                        </p>
+                        <!-- Progress Indicator -->
+                        <div class="mt-8 flex gap-2">
+                            <div id="bar-assess" class="h-1 flex-1 rounded-full bg-orange-500 transition-colors"></div>
+                            <div id="bar-match" class="h-1 flex-1 rounded-full bg-white/10 transition-colors"></div>
+                            <div id="bar-execute" class="h-1 flex-1 rounded-full bg-white/10 transition-colors"></div>
+                            <div id="bar-track" class="h-1 flex-1 rounded-full bg-white/10 transition-colors"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USP SECTION -->
+        <section id="usp" class="snap-section flex flex-col justify-center items-center px-4 bg-navy-900">
+            <div class="reveal w-full max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-bold text-blue-500 tracking-widest uppercase mb-4">Product Differentiation</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold">The Only Complete OS</h3>
+                    <p class="mt-4 text-gray-400">While others offer content or classes, we offer <span class="text-blue-500 font-bold">Integrated Intelligence</span>.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                    
+                    <!-- COMPETITOR QUADRANT CHART -->
+                    <div class="glass p-8 rounded-3xl border border-white/5 bg-navy-950 relative h-[450px]">
+                        <h4 class="text-xl font-bold mb-4 text-center text-white">Competitive Landscape</h4>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <!-- Axis Lines -->
+                            <div class="w-full h-px bg-white/10 absolute top-1/2"></div>
+                            <div class="h-full w-px bg-white/10 absolute left-1/2"></div>
+                            <!-- Labels -->
+                            <div class="absolute top-4 text-xs text-gray-500 font-bold uppercase tracking-widest bg-navy-950 px-2">High Tech & Data</div>
+                            <div class="absolute bottom-4 text-xs text-gray-500 font-bold uppercase tracking-widest bg-navy-950 px-2">Low Tech</div>
+                            <div class="absolute left-4 top-1/2 -rotate-90 text-xs text-gray-500 font-bold uppercase tracking-widest bg-navy-950 px-2 origin-center">Generic / Self-Paced</div>
+                            <div class="absolute right-4 top-1/2 rotate-90 text-xs text-gray-500 font-bold uppercase tracking-widest bg-navy-950 px-2 origin-center">Personalized / Blended</div>
+                        </div>
+                        
+                        <div class="relative w-full h-full z-10">
+                            <canvas id="competitorChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- COMPETITOR BREAKDOWN LIST -->
+                    <div class="space-y-4">
+                        <div class="glass p-6 rounded-2xl border-l-4 border-gray-500 opacity-80 hover:opacity-100 transition-opacity">
+                            <div class="flex justify-between items-center mb-2">
+                                <h5 class="font-bold text-gray-300">Coursera / Udemy</h5>
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-gray-300">Content Libraries</span>
+                            </div>
+                            <p class="text-sm text-gray-500"><strong>Weakness:</strong> "One-size-fits-all." Low completion rates (<15%) and zero personalization for role-specific needs.</p>
+                        </div>
+                        
+                        <div class="glass p-6 rounded-2xl border-l-4 border-blue-500 opacity-80 hover:opacity-100 transition-opacity">
+                            <div class="flex justify-between items-center mb-2">
+                                <h5 class="font-bold text-gray-300">EF / Wall Street English</h5>
+                                <span class="text-xs bg-blue-900/50 px-2 py-1 rounded text-blue-300">Legacy Schools</span>
+                            </div>
+                            <p class="text-sm text-gray-500"><strong>Weakness:</strong> Heavy reliance on physical centers (high cost). Tech is an afterthought, not the core.</p>
+                        </div>
+
+                         <div class="glass p-6 rounded-2xl border-l-4 border-orange-500 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-16 bg-orange-500/10 rounded-full blur-2xl"></div>
+                            <div class="flex justify-between items-center mb-2 relative z-10">
+                                <h5 class="font-bold text-white text-lg">LingoTalk OS</h5>
+                                <span class="text-xs bg-orange-500 px-2 py-1 rounded text-navy-900 font-bold">The Winner</span>
+                            </div>
+                            <p class="text-sm text-gray-300 relative z-10"><strong>Advantage:</strong> The only player combining <span class="text-orange-400">Deep Data Integration</span> (HRIS) with <span class="text-orange-400">Personalized Blended Learning</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MOAT ICONS -->
+                <div class="grid grid-cols-3 gap-6 text-center">
+                     <div class="p-4">
+                        <i data-lucide="database" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
+                        <h4 class="font-bold text-white text-sm">System of Record</h4>
+                        <p class="text-xs text-gray-500 mt-1">High switching costs via data ownership.</p>
+                    </div>
+                     <div class="p-4">
+                        <i data-lucide="cpu" class="w-8 h-8 text-orange-500 mx-auto mb-3"></i>
+                        <h4 class="font-bold text-white text-sm">AI Personalization</h4>
+                        <p class="text-xs text-gray-500 mt-1">Curriculum adapts in real-time.</p>
+                    </div>
+                     <div class="p-4">
+                        <i data-lucide="network" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
+                        <h4 class="font-bold text-white text-sm">HRIS Integration</h4>
+                        <p class="text-xs text-gray-500 mt-1">Direct link to business KPIs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKET & GTM SECTION -->
+        <section id="market" class="snap-section flex flex-col justify-center items-center px-4 bg-navy-900">
+            <div class="reveal w-full max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-sm font-bold text-orange-500 tracking-widest uppercase mb-4">Expansion</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-8">Untapped Potential in SEA</h3>
+                    <p class="text-gray-400 text-lg mb-8">
+                        We chose <span class="text-white font-bold">Vietnam 🇻🇳</span> and <span class="text-white font-bold">Thailand 🇹🇭</span> for their replicability and scale.
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="bg-orange-500/20 p-2 rounded mr-4 mt-1"><i data-lucide="award" class="w-4 h-4 text-orange-500"></i></div>
+                            <div>
+                                <h4 class="font-bold">Similar Market Structure</h4>
+                                <p class="text-gray-500 text-sm">Dominated by micro-enterprises and a few massive SOEs/MNCs.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-orange-500/20 p-2 rounded mr-4 mt-1"><i data-lucide="users" class="w-4 h-4 text-orange-500"></i></div>
+                            <div>
+                                <h4 class="font-bold">Rising Middle Class</h4>
+                                <p class="text-gray-500 text-sm">Growing demand for upskilling as the primary lever for career success.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-navy-800 p-8 rounded-3xl border border-white/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-32 bg-orange-500/5 rounded-full blur-3xl"></div>
+                    <h4 class="text-2xl font-bold mb-8">Go-To-Market Strategy</h4>
+                    <div class="space-y-6">
+                        <div class="flex items-center bg-navy-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="p-3 bg-white/5 rounded-lg mr-4"><i data-lucide="target" class="w-6 h-6 text-white"></i></div>
+                            <div>
+                                <h5 class="font-bold text-orange-400">Direct Sales</h5>
+                                <p class="text-xs text-gray-400">HR Directors in MNCs & SOEs.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center bg-navy-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="p-3 bg-white/5 rounded-lg mr-4"><i data-lucide="users" class="w-6 h-6 text-white"></i></div>
+                            <div>
+                                <h5 class="font-bold text-orange-400">Partnerships</h5>
+                                <p class="text-xs text-gray-400">Integration with HRIS platforms.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center bg-navy-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="p-3 bg-white/5 rounded-lg mr-4"><i data-lucide="zap" class="w-6 h-6 text-white"></i></div>
+                            <div>
+                                <h5 class="font-bold text-orange-400">Product-Led</h5>
+                                <p class="text-xs text-gray-400">Freemium assessment tools.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINANCIALS SECTION -->
+        <section id="financials" class="snap-section flex flex-col justify-center items-center px-4 bg-navy-900">
+            <div class="reveal w-full max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <!-- Revenue Chart -->
+                    <div class="lg:col-span-2">
+                        <div class="flex justify-between items-end mb-8">
+                            <div>
+                                <h2 class="text-sm font-bold text-blue-500 tracking-widest uppercase mb-2">Projections</h2>
+                                <h3 class="text-4xl font-bold">Path to $5.3M ARR</h3>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-bold text-orange-500">10x Growth</p>
+                                <p class="text-xs text-gray-500">Capital accelerates the next 4x</p>
+                            </div>
+                        </div>
+                        <div class="h-[350px] bg-navy-800 rounded-2xl p-6 border border-white/5">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Roadmap -->
+                    <div class="lg:col-span-1">
+                        <h3 class="text-2xl font-bold mb-8">Strategic Milestones</h3>
+                        <div class="space-y-8 relative">
+                            <div class="absolute left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-blue-500 to-transparent opacity-30"></div>
+                            
+                            <div class="relative pl-10">
+                                <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-navy-900 border-2 border-blue-500 flex items-center justify-center z-10">
+                                    <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                </div>
+                                <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">Phase 1</span>
+                                <h4 class="text-lg font-bold text-white mb-1">Corporate OS</h4>
+                                <p class="text-sm text-gray-500">Solidify core language learning product.</p>
+                            </div>
+
+                            <div class="relative pl-10">
+                                <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-navy-900 border-2 border-blue-500 flex items-center justify-center z-10">
+                                    <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                </div>
+                                <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">Phase 2</span>
+                                <h4 class="text-lg font-bold text-white mb-1">Workforce Intelligence</h4>
+                                <p class="text-sm text-gray-500">Expand to soft skills and analytics.</p>
+                            </div>
+
+                            <div class="relative pl-10">
+                                <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-navy-900 border-2 border-blue-500 flex items-center justify-center z-10">
+                                    <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                </div>
+                                <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">Phase 3</span>
+                                <h4 class="text-lg font-bold text-white mb-1">Regional Presence</h4>
+                                <p class="text-sm text-gray-500">Full scale in Vietnam & Thailand.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ASK SECTION -->
+        <section id="ask" class="snap-section flex flex-col justify-center items-center px-4 bg-gradient-to-t from-navy-900 to-navy-800">
+            <div class="reveal text-center max-w-4xl mx-auto">
+                <div class="w-20 h-20 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-8 animate-pulse-slow">
+                    <i data-lucide="pie-chart" class="w-10 h-10 text-orange-500"></i>
+                </div>
+                
+                <h2 class="text-5xl md:text-7xl font-bold mb-6">Seeking $2M Pre-Series A</h2>
+                <p class="text-xl text-gray-300 mb-12">
+                    To accelerate product development and expand the OS across Southeast Asia.
+                </p>
+
+                <!-- Use of Funds Grid -->
+                <div class="grid md:grid-cols-4 gap-4 mb-12 text-left">
+                    <div class="bg-white/5 p-6 rounded-2xl backdrop-blur-sm border-t-2 border-orange-500">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Expansion</p>
+                        <p class="text-3xl font-bold text-white">40%</p>
+                        <p class="text-xs text-gray-400 mt-2">SEA Market (VN & TH)</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl backdrop-blur-sm border-t-2 border-blue-500">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Product & AI</p>
+                        <p class="text-3xl font-bold text-white">30%</p>
+                        <p class="text-xs text-gray-400 mt-2">Workforce Intelligence</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl backdrop-blur-sm border-t-2 border-orange-500">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Operations</p>
+                        <p class="text-3xl font-bold text-white">20%</p>
+                        <p class="text-xs text-gray-400 mt-2">Learning Ops</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl backdrop-blur-sm border-t-2 border-blue-500">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Certification</p>
+                        <p class="text-3xl font-bold text-white">10%</p>
+                        <p class="text-xs text-gray-400 mt-2">Global Standards</p>
+                    </div>
+                </div>
+
+                <!-- Key Milestones -->
+                <div class="flex flex-wrap justify-center gap-8 mb-16 text-sm text-gray-400">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-orange-500"></i>
+                        <span>Launch in Vietnam & Thailand</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-orange-500"></i>
+                        <span>ARR > $2M by FY2026</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-orange-500"></i>
+                        <span>20+ Anchor Enterprise Clients</span>
+                    </div>
+                </div>
+
+                <button class="bg-orange-500 text-navy-900 px-10 py-5 rounded-full font-bold text-lg hover:bg-orange-400 transition-all shadow-[0_0_40px_rgba(249,115,22,0.3)] hover:scale-105">
+                    Contact Investor Relations
+                </button>
+                
+                <div class="mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                    <p>&copy; 2025 LingoTalk. All Rights Reserved.</p>
+                    <div class="flex gap-4 mt-4 md:mt-0">
+                        <span>Privacy Policy</span>
+                        <span>Terms of Use</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 3. Smooth Scroll Function
+        function scrollToId(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 4. Tab/Wheel Logic
+        const contentData = {
+            assess: { 
+                title: "Assess", 
+                text: "AI-driven baseline skill evaluation. We don't just guess; we measure precise proficiency gaps against industry standards (CEFR/Business metrics).",
+                icon: "target"
+            },
+            match: { 
+                title: "Match", 
+                text: "Personalized curriculum generation. Our engine matches learner gaps with hyper-relevant content, moving away from 'one-size-fits-all'.",
+                icon: "layers"
+            },
+            execute: { 
+                title: "Execute", 
+                text: "Blended learning delivery. A mix of self-paced app learning and live expert coaching ensures engagement and retention.",
+                icon: "zap"
+            },
+            track: { 
+                title: "Track", 
+                text: "Real-time analytics dashboard. HR gets visibility into ROI, progress completion, and actual skill acquisition data.",
+                icon: "bar-chart-3"
+            }
+        };
+
+        function setTab(key) {
+            // Update Text
+            const data = contentData[key];
+            document.getElementById('panel-title').innerText = data.title;
+            document.getElementById('panel-text').innerText = data.text;
+            
+            // Update Icon (Re-init Lucide for dynamic content)
+            // UPDATED FIX: Target the container by ID instead of assuming the icon ID persists
+            const iconContainer = document.getElementById('icon-container');
+            iconContainer.innerHTML = `<i data-lucide="${data.icon}" class="w-8 h-8"></i>`;
+            lucide.createIcons();
+
+            // Update Buttons State
+            document.querySelectorAll('.wheel-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-orange-500', 'scale-125');
+                btn.classList.add('bg-navy-800');
+            });
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('bg-navy-800');
+
+            // Update Bars
+            ['assess', 'match', 'execute', 'track'].forEach(k => {
+                const bar = document.getElementById(`bar-${k}`);
+                bar.classList.remove('bg-orange-500');
+                bar.classList.add('bg-white/10');
+            });
+            document.getElementById(`bar-${key}`).classList.remove('bg-white/10');
+            document.getElementById(`bar-${key}`).classList.add('bg-orange-500');
+        }
+
+        // 5. Chart.js Initialization
+        
+        // Competitor Scatter Chart
+        const ctxCompetitor = document.getElementById('competitorChart').getContext('2d');
+        new Chart(ctxCompetitor, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Legacy / Content Players',
+                    data: [
+                        {x: 20, y: 20}, // Kumon/LIA (Low Tech, Conventional)
+                        {x: 80, y: 30}, // Coursera/Udemy (High Tech, Generic/Self-Paced)
+                        {x: 30, y: 70}, // EF/Wall Street (Low Tech, Blended)
+                        {x: 60, y: 40}, // Cakap (Mid Tech, Mid Blended)
+                    ],
+                    backgroundColor: ['#64748b', '#64748b', '#64748b', '#64748b'], 
+                    pointRadius: 8,
+                    pointHoverRadius: 10
+                }, {
+                    label: 'LingoTalk OS',
+                    data: [{x: 90, y: 90}], // High Tech, Highly Personalized
+                    backgroundColor: '#f97316', 
+                    pointRadius: 18,
+                    pointHoverRadius: 22,
+                    pointBorderWidth: 4,
+                    pointBorderColor: 'rgba(249, 115, 22, 0.3)',
+                    pointShadowBlur: 20,
+                    pointShadowColor: '#f97316'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        display: false, // Hide axis numbers for cleaner look
+                        min: 0, max: 100
+                    },
+                    y: {
+                        display: false, // Hide axis numbers for cleaner look
+                        min: 0, max: 100
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: '#334155',
+                        borderWidth: 1,
+                        padding: 10,
+                        callbacks: {
+                            label: function(context) {
+                                const labels = ['Kumon / LIA', 'Coursera / Udemy', 'EF / Wall Street', 'Cakap', 'LingoTalk OS'];
+                                let label = '';
+                                if(context.datasetIndex === 0) label = labels[context.dataIndex];
+                                else label = labels[4];
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Revenue Bar Chart
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'bar',
+            data: {
+                labels: ['FY2022', 'FY2024', 'FY2026', 'FY2028'],
+                datasets: [{
+                    label: 'ARR ($M)',
+                    data: [0.051, 0.57, 1.6, 5.3],
+                    backgroundColor: [
+                        '#64748b', // Slate 500 (Historical)
+                        '#64748b', // Slate 500 (Historical)
+                        '#3b82f6', // Blue 500 (Projection)
+                        '#f97316'  // Orange 500 (Target)
+                    ],
+                    borderRadius: 4,
+                    hoverBackgroundColor: '#ea580c'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        grid: { color: '#ffffff10' },
+                        ticks: { color: '#9ca3af', callback: function(value) { return '$' + value + 'M'; } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#9ca3af' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                         callbacks: {
+                             label: (context) => {
+                                 const val = context.raw;
+                                 if (val < 1) return `$${(val * 1000).toFixed(0)}K ARR`;
+                                 return `$${val}M ARR`;
+                             }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
